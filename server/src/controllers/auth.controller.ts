@@ -1,3 +1,5 @@
+// User authentication, signup, login and OTP management
+// Authored by Dishant Soni (Roll: 2410990222)
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
