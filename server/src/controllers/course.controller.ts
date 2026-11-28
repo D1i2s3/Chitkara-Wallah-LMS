@@ -1,3 +1,5 @@
+// Course and batch catalog controller
+// Authored by Dishant Soni (Roll: 2410990222)
 import { Request, Response } from 'express';
 import { Course } from '../models/Course.js';
 import { Section } from '../models/Section.js';
