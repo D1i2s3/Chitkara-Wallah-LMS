@@ -38,3 +38,14 @@
 .animate-watermark {
   animation: floatWatermark 25s infinite ease-in-out;
 }
+
+/* Smooth scrolling & UI transitions - Authored by Niyati (Roll: 2410991298) */
+html {
+  scroll-behavior: smooth;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #5a4bda;
+  outline-offset: 2px;
+}
+
