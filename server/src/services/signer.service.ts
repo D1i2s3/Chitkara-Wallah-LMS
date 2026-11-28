@@ -1,5 +1,5 @@
 // Media stream token signing & security service
-// Authored by Dishant Soni (Roll: 2410990222)
+// Authored by Mehak (Roll: 2410991264) & Dishant Soni (Roll: 2410990222)
 import crypto from 'crypto';
 
 interface SignedUrlResult {
@@ -11,6 +11,14 @@ interface SignedUrlResult {
 export class MediaSignerService {
   private static secret = process.env.STREAM_SECRET || 'chitkara_wallah_media_stream_signing_key_998877';
   private static defaultTtlSeconds = parseInt(process.env.STREAM_EXPIRES_SEC || '300', 10); // 5 minutes
+
+  /**
+   * Calculates remaining valid streaming seconds before token expiration.
+   */
+  public static getRemainingSeconds(expiresAt: number): number {
+    const now = Math.floor(Date.now() / 1000);
+    return Math.max(0, expiresAt - now);
+  }
 
   /**
    * Generates a tamper-proof cryptographic signed stream URL with 5-minute expiry
