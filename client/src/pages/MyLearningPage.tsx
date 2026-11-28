@@ -87,8 +87,13 @@ export const MyLearningPage: React.FC = () => {
                         alt={course.title}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-400">
-                        {course.category}
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                        <span className="bg-slate-900/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-400">
+                          {course.category}
+                        </span>
+                        <span className="bg-emerald-600/90 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-bold text-white flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Active
+                        </span>
                       </div>
                     </div>
 
