@@ -1,3 +1,5 @@
+// HeroCarousel banner showcasing live batches and university offerings
+// Contributed by Niyati (Roll: 2410991298)
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, CheckCircle2, Compass, BookOpen, Infinity as InfinityIcon, Sparkles } from 'lucide-react';
