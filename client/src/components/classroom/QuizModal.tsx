@@ -1,3 +1,5 @@
+// QuizModal: Interactive Timed Quiz & Immediate Feedback System
+// Developed by Niyati (Roll: 2410991298)
 import React, { useState } from 'react';
 import { api } from '../../api/client.js';
 import { CheckCircle2, XCircle, AlertCircle, Award, ArrowRight, RotateCcw } from 'lucide-react';
