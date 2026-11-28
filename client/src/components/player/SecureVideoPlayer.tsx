@@ -1,3 +1,5 @@
+// SecureVideoPlayer: Adaptive HTML5 Video Engine & Controls
+// Authored by Mehak (Roll: 2410991264)
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.js';
