@@ -121,3 +121,88 @@ export const getCourseBySlug = async (req: Request, res: Response): Promise<void
     res.status(500).json({ success: false, message: 'Failed to fetch course details', error: error.message });
   }
 };
+
+// PUT /api/courses/:id - Update course
+export const updateCourse = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const {
+      title,
+      subtitle,
+      description,
+      price,
+      discountPrice,
+      category,
+      level,
+      thumbnail,
+      targetExam,
+      status
+    } = req.body;
+
+    const course = await Course.findById(id);
+    if (!course) {
+      res.status(404).json({ success: false, message: 'Course not found' });
+      return;
+    }
+
+    if (req.user?.role !== 'admin' && course.instructorId.toString() !== req.user?.userId) {
+      res.status(403).json({ success: false, message: 'Forbidden: You are not authorized to edit this course' });
+      return;
+    }
+
+    if (title) course.title = title;
+    if (subtitle !== undefined) course.subtitle = subtitle;
+    if (description !== undefined) course.description = description;
+    if (price !== undefined) course.price = Number(price);
+    if (discountPrice !== undefined) course.discountPrice = Number(discountPrice);
+    if (category) course.category = category;
+    if (level) course.level = level;
+    if (thumbnail) course.thumbnail = thumbnail;
+    if (targetExam !== undefined) course.targetExam = targetExam;
+    if (status && ['draft', 'pending_review', 'published', 'rejected'].includes(status)) {
+      course.status = status;
+    }
+
+    await course.save();
+
+    res.json({
+      success: true,
+      message: 'Course updated successfully!',
+      course
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: 'Failed to update course', error: error.message });
+  }
+};
+
+// DELETE /api/courses/:id - Delete course
+export const deleteCourse = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+
+    const course = await Course.findById(id);
+    if (!course) {
+      res.status(404).json({ success: false, message: 'Course not found' });
+      return;
+    }
+
+    if (req.user?.role !== 'admin' && course.instructorId.toString() !== req.user?.userId) {
+      res.status(403).json({ success: false, message: 'Forbidden: You are not authorized to delete this course' });
+      return;
+    }
+
+    await Promise.all([
+      Course.findByIdAndDelete(id),
+      Section.deleteMany({ courseId: id }),
+      Lesson.deleteMany({ courseId: id }),
+      Enrollment.deleteMany({ courseId: id })
+    ]);
+
+    res.json({
+      success: true,
+      message: 'Course and related curriculum deleted successfully!'
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: 'Failed to delete course', error: error.message });
+  }
+};
