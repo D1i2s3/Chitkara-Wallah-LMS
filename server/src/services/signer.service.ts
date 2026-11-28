@@ -1,3 +1,5 @@
+// Media stream token signing & security service
+// Authored by Dishant Soni (Roll: 2410990222)
 import crypto from 'crypto';
 
 interface SignedUrlResult {
