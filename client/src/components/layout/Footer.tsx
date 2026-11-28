@@ -1,3 +1,5 @@
+// Modern EdTech Footer with Chitkara University branding
+// Authored by Niyati (Roll: 2410991298)
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Smartphone, ShieldCheck, Mail, Phone } from 'lucide-react';
