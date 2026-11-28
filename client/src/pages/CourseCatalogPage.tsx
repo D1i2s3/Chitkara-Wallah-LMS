@@ -1,3 +1,5 @@
+// Course Catalog Page with batch exploration
+// Authored by Nishi Dhiman (Roll: 2410991293)
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { api } from '../api/client.js';
