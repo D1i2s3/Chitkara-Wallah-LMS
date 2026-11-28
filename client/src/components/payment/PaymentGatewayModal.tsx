@@ -77,8 +77,12 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
     const code = couponCode.trim().toUpperCase();
     if (!code) return;
 
-    if (code === 'CWDIWALI' || code === 'FIRST500' || code === 'ALAKH500' || code === 'CHITKARA') {
+    if (code === 'CWDIWALI' || code === 'FIRST500' || code === 'ALAKH500' || code === 'CHITKARA' || code === 'CHITKARA10') {
       const discountAmount = Math.min(500, Math.floor(basePrice * 0.2));
+      setAppliedCoupon({ code, discount: discountAmount });
+      setCouponCode('');
+    } else if (code === 'EARLYBIRD' || code === 'WALLAH20') {
+      const discountAmount = Math.min(1000, Math.floor(basePrice * 0.15));
       setAppliedCoupon({ code, discount: discountAmount });
       setCouponCode('');
     } else if (code === 'TOPPER100') {
