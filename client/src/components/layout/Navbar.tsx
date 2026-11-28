@@ -1,3 +1,5 @@
+// Navigation Bar with PW-Style branding & quick access navigation
+// Contributed by Niyati (Roll: 2410991298)
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.js';
