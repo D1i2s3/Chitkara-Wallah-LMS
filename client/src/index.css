@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes floatWatermark {
+  0% { transform: translate(10%, 15%); opacity: 0.35; }
+  25% { transform: translate(65%, 75%); opacity: 0.45; }
+  50% { transform: translate(30%, 80%); opacity: 0.30; }
+  75% { transform: translate(75%, 25%); opacity: 0.40; }
+  100% { transform: translate(10%, 15%); opacity: 0.35; }
+}
+
+.animate-watermark {
+  animation: floatWatermark 25s infinite ease-in-out;
+}

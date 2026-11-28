@@ -1,0 +1,16 @@
+{
+  "name": "chitkara-wallah-lms",
+  "version": "1.0.0",
+  "description": "Chitkara Wallah - Complete Learning Management System with Secure Video Streaming, Transcoding Worker & Payments",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
