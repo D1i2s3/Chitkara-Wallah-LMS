@@ -1,0 +1,300 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Chitkara Wallah LMS - Full CRUD API",
+  "collectionId": "cw-lms-collection-001",
+  "dateExported": "2026-11-28",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "f_auth",
+      "name": "1. Authentication & User CRUD",
+      "containerId": "",
+      "created": "2026-11-28"
+    },
+    {
+      "_id": "f_courses",
+      "name": "2. Courses & Batches CRUD",
+      "containerId": "",
+      "created": "2026-11-28"
+    },
+    {
+      "_id": "f_enroll",
+      "name": "3. Enrollments CRUD",
+      "containerId": "",
+      "created": "2026-11-28"
+    },
+    {
+      "_id": "f_classroom",
+      "name": "4. Classroom & Stream Authorization",
+      "containerId": "",
+      "created": "2026-11-28"
+    },
+    {
+      "_id": "f_admin",
+      "name": "5. Admin & Analytics Operations",
+      "containerId": "",
+      "created": "2026-11-28"
+    }
+  ],
+  "requests": [
+    {
+      "_id": "req_health",
+      "colId": "cw-lms-collection-001",
+      "containerId": "",
+      "name": "Health Check Endpoint",
+      "url": "http://localhost:5000/api/health",
+      "method": "GET",
+      "sortNum": 10000
+    },
+    {
+      "_id": "req_reg_student",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_auth",
+      "name": "POST - Register New Student",
+      "url": "http://localhost:5000/api/auth/register",
+      "method": "POST",
+      "sortNum": 20000,
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Dishant Soni\",\n  \"email\": \"dishant@chitkara.edu.in\",\n  \"password\": \"Password@123\",\n  \"role\": \"student\"\n}"
+      }
+    },
+    {
+      "_id": "req_login_student",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_auth",
+      "name": "POST - Student Login (Returns JWT)",
+      "url": "http://localhost:5000/api/auth/login",
+      "method": "POST",
+      "sortNum": 21000,
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"dishant@chitkara.edu.in\",\n  \"password\": \"Password@123\"\n}"
+      }
+    },
+    {
+      "_id": "req_get_me",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_auth",
+      "name": "GET - Get Authenticated Profile (READ)",
+      "url": "http://localhost:5000/api/auth/me",
+      "method": "GET",
+      "sortNum": 22000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "req_put_profile",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_auth",
+      "name": "PUT - Update Profile Information (UPDATE)",
+      "url": "http://localhost:5000/api/auth/me",
+      "method": "PUT",
+      "sortNum": 23000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Dishant Soni (Updated)\",\n  \"phone\": \"+91 9876543210\",\n  \"avatar\": \"https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400\"\n}"
+      }
+    },
+    {
+      "_id": "req_del_me",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_auth",
+      "name": "DELETE - Delete User Account (DELETE)",
+      "url": "http://localhost:5000/api/auth/me",
+      "method": "DELETE",
+      "sortNum": 24000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "req_get_courses",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_courses",
+      "name": "GET - Browse Published Course Batches (READ)",
+      "url": "http://localhost:5000/api/courses?category=JEE",
+      "method": "GET",
+      "sortNum": 30000
+    },
+    {
+      "_id": "req_get_course_slug",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_courses",
+      "name": "GET - Course Details & Syllabus by Slug (READ)",
+      "url": "http://localhost:5000/api/courses/arjuna-jee-2026-main-advanced-ultimate-batch",
+      "method": "GET",
+      "sortNum": 31000
+    },
+    {
+      "_id": "req_post_course",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_courses",
+      "name": "POST - Create New Course Batch (CREATE)",
+      "url": "http://localhost:5000/api/instructor/courses",
+      "method": "POST",
+      "sortNum": 32000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{instructorToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Lakshya JEE 2027 Advanced Fast-Track\",\n  \"category\": \"JEE\",\n  \"level\": \"Class 12\",\n  \"price\": 4999,\n  \"discountPrice\": 2999,\n  \"description\": \"Comprehensive Class 12 JEE Physics, Chemistry, Maths batch.\"\n}"
+      }
+    },
+    {
+      "_id": "req_put_course",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_courses",
+      "name": "PUT - Update Course Pricing & Content (UPDATE)",
+      "url": "http://localhost:5000/api/courses/{{courseId}}",
+      "method": "PUT",
+      "sortNum": 33000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{instructorToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Lakshya JEE 2027 (Revised Edition)\",\n  \"price\": 5499,\n  \"discountPrice\": 2499,\n  \"description\": \"Updated syllabus with 2026 past papers and daily DPP sessions.\"\n}"
+      }
+    },
+    {
+      "_id": "req_del_course",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_courses",
+      "name": "DELETE - Delete Course & Curriculum (DELETE)",
+      "url": "http://localhost:5000/api/courses/{{courseId}}",
+      "method": "DELETE",
+      "sortNum": 34000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{instructorToken}}"
+      }
+    },
+    {
+      "_id": "req_post_enroll",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_enroll",
+      "name": "POST - Enroll in Batch with 1-Click Payment (CREATE)",
+      "url": "http://localhost:5000/api/enroll",
+      "method": "POST",
+      "sortNum": 40000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"courseId\": \"{{courseId}}\",\n  \"paymentId\": \"PAY_TXN_9876543210\"\n}"
+      }
+    },
+    {
+      "_id": "req_get_my_batches",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_enroll",
+      "name": "GET - Student 'My Batches' Enrolled Courses (READ)",
+      "url": "http://localhost:5000/api/enrollments/my",
+      "method": "GET",
+      "sortNum": 41000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "req_del_enroll",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_enroll",
+      "name": "DELETE - Cancel/Drop Batch Enrollment (DELETE)",
+      "url": "http://localhost:5000/api/enroll/{{enrollmentId}}",
+      "method": "DELETE",
+      "sortNum": 42000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "req_get_classroom",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_classroom",
+      "name": "GET - Access Classroom Video Stream (EnrollmentGuard)",
+      "url": "http://localhost:5000/api/learn/{{courseId}}",
+      "method": "GET",
+      "sortNum": 50000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "req_post_progress",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_classroom",
+      "name": "POST - Update Lesson Watch Progress & Checkpoint",
+      "url": "http://localhost:5000/api/progress",
+      "method": "POST",
+      "sortNum": 51000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"lessonId\": \"{{lessonId}}\",\n  \"courseId\": \"{{courseId}}\",\n  \"lastPositionSec\": 350,\n  \"watchedSeconds\": 350,\n  \"isCompleted\": true\n}"
+      }
+    },
+    {
+      "_id": "req_get_admin_rev",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_admin",
+      "name": "GET - Admin Revenue Aggregation Analytics Report (READ)",
+      "url": "http://localhost:5000/api/admin/reports/revenue",
+      "method": "GET",
+      "sortNum": 60000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{adminToken}}"
+      }
+    },
+    {
+      "_id": "req_get_admin_users",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_admin",
+      "name": "GET - Admin Platform Users Directory (READ)",
+      "url": "http://localhost:5000/api/admin/users",
+      "method": "GET",
+      "sortNum": 61000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{adminToken}}"
+      }
+    },
+    {
+      "_id": "req_patch_status",
+      "colId": "cw-lms-collection-001",
+      "containerId": "f_admin",
+      "name": "PATCH - Admin Approve/Publish Batch Status (PATCH)",
+      "url": "http://localhost:5000/api/admin/courses/{{courseId}}/status",
+      "method": "PATCH",
+      "sortNum": 62000,
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{adminToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"published\"\n}"
+      }
+    }
+  ]
+}
