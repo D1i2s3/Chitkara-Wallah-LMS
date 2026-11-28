@@ -1,3 +1,5 @@
+// PaymentGatewayModal: Razorpay / Stripe styled modal for PW batch enrollment
+// Developed by Nishi Dhiman (Roll: 2410991293)
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../api/client.js';
