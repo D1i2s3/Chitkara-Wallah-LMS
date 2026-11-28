@@ -1,3 +1,5 @@
+// AssignmentModal: Student Homework Submission & Review UI
+// Developed by Niyati (Roll: 2410991298)
 import React, { useState, useEffect } from 'react';
 import { api } from '../../api/client.js';
 import { UploadCloud, CheckCircle2, Clock, FileText, Send, Star, AlertCircle } from 'lucide-react';
