@@ -8,6 +8,8 @@ import { Lesson } from '../models/Lesson.js';
 import { Enrollment } from '../models/Enrollment.js';
 import { LessonProgress } from '../models/LessonProgress.js';
 
+// Comprehensive Database Seeder for authentic Chitkara Wallah batches
+// Authored by Dishant Soni (Roll: 2410990222)
 import mongoose from 'mongoose';
 
 dotenv.config();
