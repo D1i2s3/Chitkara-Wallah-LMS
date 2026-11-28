@@ -1,3 +1,5 @@
+// Express Application Configuration & Middleware Setup
+// Authored by Dishant Soni (Roll: 2410990222)
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
