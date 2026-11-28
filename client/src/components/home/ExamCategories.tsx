@@ -1,3 +1,5 @@
+// Exam Categories Component: JEE, NEET, GATE and Foundation filters
+// Authored by Niyati (Roll: 2410991298)
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Stethoscope, Atom, Backpack, BookOpen, Landmark, Laptop } from 'lucide-react';
