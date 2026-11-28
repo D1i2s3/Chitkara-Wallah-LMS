@@ -1,3 +1,5 @@
+// CertificateModal: Verified Course Completion Certificate UI
+// Developed by Niyati (Roll: 2410991298)
 import React from 'react';
 import { Award, Download, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 
