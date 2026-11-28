@@ -1,3 +1,5 @@
+// Core JWT authentication middleware
+// Implemented by Dishant Soni (Roll: 2410990222)
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { UserRole } from '../models/User.js';
