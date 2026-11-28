@@ -1,6 +1,22 @@
+// Video Transcoding & HLS Streaming Engine
+// Authored by Mehak (Roll: 2410991264)
 import { Queue, Worker, Job } from 'bullmq';
 import { isRedisConnected, redisClient } from '../config/redis.js';
 import { Lesson } from '../models/Lesson.js';
+
+export interface VideoProfile {
+  resolution: string;
+  bitrate: string;
+  width: number;
+  height: number;
+}
+
+export const HLS_QUALITY_PROFILES: VideoProfile[] = [
+  { resolution: '1080p', bitrate: '4500kbps', width: 1920, height: 1080 },
+  { resolution: '720p', bitrate: '2500kbps', width: 1280, height: 720 },
+  { resolution: '480p', bitrate: '1200kbps', width: 854, height: 480 },
+  { resolution: '360p', bitrate: '600kbps', width: 640, height: 360 }
+];
 
 export interface TranscodeJobData {
   lessonId: string;
