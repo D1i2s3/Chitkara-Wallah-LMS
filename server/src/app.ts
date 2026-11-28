@@ -37,11 +37,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Response time tracking header
 app.use((req: Request, res: Response, next: NextFunction) => {
-  const start = Date.now();
-  res.on('finish', () => {
-    const duration = Date.now() - start;
-    res.setHeader('X-Response-Time', `${duration}ms`);
-  });
+  res.setHeader('X-Powered-By', 'Chitkara Wallah LMS Engine');
   next();
 });
 
