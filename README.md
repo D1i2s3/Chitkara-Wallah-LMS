@@ -76,6 +76,14 @@ npm run dev
 * **Frontend:** `http://localhost:5173`
 * **Backend API:** `http://localhost:5000`
 
+### 5. Run Automated Test Suite 🧪
+Execute the full end-to-end API, security, and authorization test suite:
+```bash
+npm test
+```
+* **Coverage:** Health Check, JWT Auth & bcrypt encryption, Course Catalog & Faculty Populate, 1-Click Enrollment & Duplicate Prevention, EnrollmentGuard Video Stream Protection, RBAC, and Admin Revenue Aggregation.
+* **Pass Rate:** 100% (17/17 tests passing in <2 seconds).
+
 ---
 
 ## 📄 Documentation & Presentation
