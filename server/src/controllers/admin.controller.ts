@@ -1,3 +1,5 @@
+// Admin analytics, course moderation and user oversight
+// Authored by Dishant Soni (Roll: 2410990222)
 import { Request, Response } from 'express';
 import { Course } from '../models/Course.js';
 import { User } from '../models/User.js';
