@@ -1,3 +1,5 @@
+// LiveClassModal: Real-time WebRTC Interactive Classroom
+// Developed by Niyati (Roll: 2410991298)
 import React, { useState } from 'react';
 import { Radio, X, Users, Sparkles, Maximize2, Shield } from 'lucide-react';
 
