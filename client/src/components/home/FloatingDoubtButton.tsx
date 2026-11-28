@@ -1,3 +1,5 @@
+// Floating Doubt & Help Desk trigger button
+// Authored by Niyati (Roll: 2410991298)
 import React, { useState } from 'react';
 import { Headphones, X, Send, Sparkles, MessageSquare } from 'lucide-react';
 
