@@ -35,11 +35,22 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Response time tracking header
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    res.setHeader('X-Response-Time', `${duration}ms`);
+  });
+  next();
+});
+
 // Health Check
 app.get('/api/health', (req: Request, res: Response) => {
   res.json({
     status: 'online',
     platform: 'Chitkara Wallah LMS',
+    uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString()
   });
 });
