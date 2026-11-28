@@ -199,3 +199,37 @@ export const getEnrolledCourseContent = async (req: Request, res: Response): Pro
     res.status(500).json({ success: false, message: 'Failed to load classroom content', error: error.message });
   }
 };
+
+// DELETE /api/enroll/:id - Cancel Enrollment / Drop Batch
+export const cancelEnrollment = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const { id } = req.params;
+    const enrollment = await Enrollment.findOne({
+      _id: id,
+      userId: req.user.userId
+    });
+
+    if (!enrollment) {
+      res.status(404).json({ success: false, message: 'Enrollment record not found or not owned by user' });
+      return;
+    }
+
+    const courseId = enrollment.courseId;
+    await Enrollment.findByIdAndDelete(id);
+
+    // Decrement course enrollCount
+    await Course.findByIdAndUpdate(courseId, { $inc: { enrollCount: -1 } });
+
+    res.json({
+      success: true,
+      message: 'Enrollment cancelled successfully!'
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: 'Failed to cancel enrollment', error: error.message });
+  }
+};
