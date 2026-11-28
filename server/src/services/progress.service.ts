@@ -1,9 +1,20 @@
+// Video Progress Tracking & Recalculation Service
+// Authored by Mehak (Roll: 2410991264)
 import { Types } from 'mongoose';
 import { Enrollment } from '../models/Enrollment.js';
 import { LessonProgress } from '../models/LessonProgress.js';
 import { Lesson } from '../models/Lesson.js';
 
 export class ProgressService {
+  /**
+   * Helper to compute progress completion percentage given watched and total duration.
+   * Authored by Mehak (Roll: 2410991264)
+   */
+  public static calculateCompletionRate(watchedSec: number, totalDurationSec: number): number {
+    if (!totalDurationSec || totalDurationSec <= 0) return 0;
+    const rate = Math.round((watchedSec / totalDurationSec) * 100);
+    return Math.min(100, Math.max(0, rate));
+  }
   /**
    * Upserts watch position, updates completion status, and recalculates total course progress.
    */
