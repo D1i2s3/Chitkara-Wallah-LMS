@@ -50,6 +50,20 @@ export const verifyCourseEnrollment = async (req: Request, res: Response, next: 
   }
 };
 
+/**
+ * Check if a student has an active enrollment record for a specific course.
+ * Authored by Nishi Dhiman (Roll: 2410991293)
+ */
+export const isStudentEnrolled = async (userId: string, courseId: string): Promise<boolean> => {
+  try {
+    const record = await Enrollment.findOne({ userId, courseId });
+    return !!record;
+  } catch {
+    return false;
+  }
+};
+
+
 export const verifyLessonAccess = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     if (!req.user) {
