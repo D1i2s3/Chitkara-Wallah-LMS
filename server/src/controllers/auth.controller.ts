@@ -170,3 +170,62 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     res.status(500).json({ success: false, message: 'Failed to fetch user', error: error.message });
   }
 };
+
+// PUT /api/auth/me - Update user profile
+export const updateProfile = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const { name, phone, avatar, payoutDetails } = req.body;
+    const updateData: any = {};
+    if (name) updateData.name = name.trim();
+    if (phone !== undefined) updateData.phone = phone.trim();
+    if (avatar !== undefined) updateData.avatar = avatar;
+    if (payoutDetails) updateData.payoutDetails = payoutDetails;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user.userId,
+      { $set: updateData },
+      { new: true, runValidators: true }
+    ).select('-passwordHash');
+
+    if (!updatedUser) {
+      res.status(404).json({ success: false, message: 'User not found' });
+      return;
+    }
+
+    res.json({
+      success: true,
+      message: 'Profile updated successfully!',
+      user: updatedUser
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: 'Failed to update profile', error: error.message });
+  }
+};
+
+// DELETE /api/auth/me - Delete user account
+export const deleteAccount = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const deletedUser = await User.findByIdAndDelete(req.user.userId);
+    if (!deletedUser) {
+      res.status(404).json({ success: false, message: 'User not found' });
+      return;
+    }
+
+    res.json({
+      success: true,
+      message: 'Account deleted successfully!'
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: 'Failed to delete account', error: error.message });
+  }
+};
