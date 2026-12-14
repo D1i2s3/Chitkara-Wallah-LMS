@@ -42,6 +42,14 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 
 // Health Check
+app.get('/', (req: Request, res: Response) => {
+  res.json({
+    status: 'online',
+    platform: 'Chitkara Wallah LMS API',
+    health: '/api/health'
+  });
+});
+
 app.get('/api/health', (req: Request, res: Response) => {
   res.json({
     status: 'online',

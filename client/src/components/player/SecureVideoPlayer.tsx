@@ -1,7 +1,7 @@
 // SecureVideoPlayer: Adaptive HTML5 Video Engine & Controls
 // Authored by Mehak (Roll: 2410991264)
 import React, { useState, useEffect, useRef } from 'react';
-import { api } from '../../api/client.js';
+import { api, resolveApiUrl } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.js';
 import {
   Play,
@@ -77,7 +77,7 @@ export const SecureVideoPlayer: React.FC<SecureVideoPlayerProps> = ({
     try {
       const res = await api.get(`/lessons/${lessonId}/stream-url`);
       if (res.data.success) {
-        setStreamUrl(res.data.streamUrl);
+        setStreamUrl(resolveApiUrl(res.data.streamUrl));
         setTokenExpiresAt(res.data.expiresAt);
       }
     } catch (err: any) {
